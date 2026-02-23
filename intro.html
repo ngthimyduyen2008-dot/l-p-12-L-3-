@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu Lớp 12 Lý</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 6px 14px rgba(107,42,51,0.06); } 50% { opacity: 0.85; box-shadow: 0 10px 28px rgba(255,157,178,0.3); } }
+        @keyframes bounce-in { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin-circle { 0% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } 100% { transform: rotate(-10deg); } }
+        @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+        @keyframes bounce-circle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes cloud-float { 0%, 100% { transform: translateX(-5px); opacity: 0.6; } 50% { transform: translateX(5px); opacity: 0.8; } }
+        @keyframes petal-fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(20px) rotate(360deg); opacity: 0; } }
+        @keyframes bounce-rabbit { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.08); } }
+        @keyframes float-left { 0% { transform: translateX(-100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(100vw + 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes float-right { 0% { transform: translateX(100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(-100vw - 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes petal-rain { 0% { top: -10px; opacity: 1; } 100% { top: 100vh; opacity: 0; transform: rotate(720deg); } }
+        @keyframes slide-in { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 6px 18px rgba(102,102,128,0.1); } 50% { box-shadow: 0 8px 24px rgba(255,157,178,0.15); } }
+        @keyframes twinkle { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        
+        :root{
+            --pastel-pink: #ffd6e0;
+            --pastel-mint: #e6fff7;
+            --pastel-blue: #e8f6ff;
+            --soft-white: #ffffff;
+            --accent: #ff9db2;
+            --text: #333;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg,var(--pastel-pink) 0%, var(--pastel-blue) 60%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            position: relative;
+            background-image: url('https://images2.thanhnien.vn/528068263637045248/2025/8/27/photo-1756297807352-1756297807926805152594.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.35);
+            text-align: center;
+            padding: 28px 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin: 0;
+            letter-spacing: 1px;
+            animation: float 3s ease-in-out infinite;
+        }
+        header p { font-size: 1.1em; font-weight: 300; margin: 5px 0 0 0; }
+        header::before{
+            content: "";
+            position: absolute;
+            left: 12px;
+            bottom: -30px;
+            width: 160px;
+            height: 60px;
+            background: linear-gradient(90deg,var(--pastel-mint), rgba(255,255,255,0));
+            transform: rotate(-12deg);
+            opacity: 0.85;
+            border-radius: 16px;
+            pointer-events: none;
+        }
+        nav {
+            background: transparent;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        nav a {
+            display: block;
+            color: var(--text);
+            text-align: center;
+            padding: 10px 18px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            background: rgba(255,255,255,0.75);
+            border-radius: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        nav a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12), 0 0 12px rgba(255,157,178,0.25);
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(230,255,247,0.8));
+        }
+        nav a.active{background: linear-gradient(90deg,var(--pastel-pink), var(--pastel-mint)); color:#5a2b36}
+        section {
+            padding: 20px;
+            margin: 20px;
+            background: linear-gradient(180deg,var(--soft-white), rgba(255,255,255,0.95));
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(102,102,128,0.06);
+            border-left: 4px solid rgba(255,157,178,0.3);
+            transition: all 0.3s ease;
+            animation: slide-in 0.5s ease-out;
+        }
+        section:hover {
+            box-shadow: 0 8px 28px rgba(102,102,128,0.15), 0 0 20px rgba(255,157,178,0.1);
+            transform: translateY(-2px);
+        }
+        section::before {
+            content: "🌸";
+            display: inline-block;
+            margin-right: 12px;
+            font-size: 1.3em;
+            animation: bounce-circle 2s ease-in-out infinite;
+        }
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d35873;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        section h2::before { content: "◆ "; color: var(--accent); }
+        section h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-mint));
+            border-radius: 2px;
+        }
+        section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #6b2a33;
+            font-size: 1.2em;
+        }
+        section h3::before {
+            content: "🐰 ";
+            margin-right: 8px;
+            animation: bounce-rabbit 2s ease-in-out infinite;
+        }
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            justify-items: center;
+            margin: 20px 0;
+        }
+        .student-item {
+            text-align: center;
+            animation: bounce-in 0.5s ease backwards;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 12px;
+            position: relative;
+        }
+        .student-item::before {
+            content: "✨";
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            font-size: 16px;
+            opacity: 0;
+            animation: twinkle 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .student-item:hover {
+            transform: scale(1.1) translateY(-6px);
+            background: rgba(255,157,178,0.15);
+            box-shadow: 0 8px 20px rgba(255,157,178,0.25), 0 0 15px rgba(255,157,178,0.1);
+        }
+        .student-item:hover::before {
+            opacity: 1;
+            animation: float 0.8s ease-in-out infinite;
+        }
+        .student-item:nth-child(1) { animation-delay: 0s; }
+        .student-item:nth-child(2) { animation-delay: 0.05s; }
+        .student-item:nth-child(3) { animation-delay: 0.1s; }
+        .student-item:nth-child(4) { animation-delay: 0.15s; }
+        .student-item:nth-child(5) { animation-delay: 0.2s; }
+        .student-item:nth-child(6) { animation-delay: 0.25s; }
+        .circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-mint) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 32px;
+            color: #6b2a33;
+            font-weight: 700;
+            box-shadow: 0 6px 14px rgba(107,42,51,0.06);
+            border: 3px solid rgba(255,255,255,0.6);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+        .circle::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.8), transparent 70%);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        .circle:hover {
+            transform: scale(1.2) rotateZ(12deg);
+            box-shadow: 0 12px 32px rgba(255,157,178,0.3), 0 0 20px rgba(255,157,178,0.2);
+            animation: wiggle 0.5s ease-in-out;
+        }
+        .circle:hover::after {
+            animation: shimmer 0.6s ease-in-out 1 forwards;
+        }
+        .circle::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-pink));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+        .circle:hover::before { opacity: 0.5; }
+        @keyframes shimmer { 0% { transform: translateX(-100%) rotate(45deg); } 100% { transform: translateX(100%) rotate(45deg); } }
+        .student-name {
+            font-size: 13px;
+            color: #333;
+            margin: 0;
+            font-weight: 600;
+            background: linear-gradient(135deg, #d35873, #ff9db2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .student-phone {
+            display: none;
+        }
+        .student-skill {
+            display: none;
+        }
+        footer {
+            background: linear-gradient(90deg,var(--pastel-mint), var(--pastel-blue));
+            color: #4a4a4a;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        footer::before { content: "✦ "; color: var(--accent); }
+        footer::after { content: " ✦"; color: var(--accent); }
+        .petal{position:fixed;top:-20px;font-size:2em;animation:float-left 8s linear;pointer-events:none;z-index:100}
+        .petal.right{animation:float-right 8s linear}
+        .rabbit-float{position:fixed;font-size:3.5em;animation:float-left 12s linear;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.3));z-index:150}
+        .rabbit-float.right{animation:float-right 12s linear}
+        .cloud-float{position:fixed;font-size:2.8em;animation:float-left 15s linear;pointer-events:none;opacity:0.85;z-index:100}
+        .cloud-float.right{animation:float-right 15s linear}
+        .petal-rain{position:fixed;font-size:1.5em;animation:petal-rain 8s linear forwards;pointer-events:none;z-index:50}
+        @media (max-width: 600px) {
+            nav {flex-direction: column}
+            nav a {width: 100%}
+            .student-grid {grid-template-columns: repeat(3, 1fr)}
+            header h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Lớp học 12 Lý</h1>
+        <p>Trường THPT Chuyên Lê Khiết</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="intro.html" class="active">Giới thiệu</a>
+        <a href="memories.html">Kỷ niệm</a>
+        <a href="activities.html">Hoạt động</a>
+        <a href="schedule.html">Thời khóa biểu</a>
+    </nav>
+
+    <section id="intro">
+        <h2>Danh sách lớp học</h2>
+        <p><strong>Sĩ số lớp:</strong> 36 bạn</p>
+        <p><strong>Ghi chú:</strong> Dọc hành trình tuy có cãi nhau nhưng chúng tôi vẫn là một gia đình thân thiết 💖</p>
+        
+        <h3>✨ Các thành viên của lớp:</h3>
+        <div class="student-grid">
+            <div class="student-item">
+                <div class="circle">🔬</div>
+                <p class="student-name">1. Bách</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌟</div>
+                <p class="student-name">2. G.Bảo</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">📚</div>
+                <p class="student-name">3. Q.Bảo</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">💪</div>
+                <p class="student-name">4. Dũng</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎯</div>
+                <p class="student-name">5. Duy</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">✨</div>
+                <p class="student-name">6. M.Duyên</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🚀</div>
+                <p class="student-name">7. T.Duyên</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">⚡</div>
+                <p class="student-name">8. Trọng Đạt</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌈</div>
+                <p class="student-name">9. Tấn Đạt</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🏆</div>
+                <p class="student-name">10. Trọng Đức</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🧠</div>
+                <p class="student-name">11. Trí Đức</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">💡</div>
+                <p class="student-name">12. Hà</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎨</div>
+                <p class="student-name">13. Hào</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌺</div>
+                <p class="student-name">14. Hiển</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎭</div>
+                <p class="student-name">15. K.Huy</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌸</div>
+                <p class="student-name">16. Lê Huy</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎪</div>
+                <p class="student-name">17. Khánh</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌊</div>
+                <p class="student-name">18. Khoa</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎸</div>
+                <p class="student-name">19. Kiều</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">💫</div>
+                <p class="student-name">20. Linh</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎯</div>
+                <p class="student-name">21. Luân</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🔥</div>
+                <p class="student-name">22. Mẫn</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌙</div>
+                <p class="student-name">23. P.Nghĩa</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">☀️</div>
+                <p class="student-name">24. T.Nghĩa</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌻</div>
+                <p class="student-name">25. Đ.Nguyên</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🦋</div>
+                <p class="student-name">26. T.Nguyên</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎁</div>
+                <p class="student-name">27. B.Nguyên</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌷</div>
+                <p class="student-name">28. Như</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎀</div>
+                <p class="student-name">29. Nhứt</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🏅</div>
+                <p class="student-name">30. Phong</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎵</div>
+                <p class="student-name">31. Trung</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🎭</div>
+                <p class="student-name">32. Tuyền</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🦄</div>
+                <p class="student-name">33. Tú Nam</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">👑</div>
+                <p class="student-name">34. Tú Nữ</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">💎</div>
+                <p class="student-name">35. Tuệ</p>
+            </div>
+            <div class="student-item">
+                <div class="circle">🌟</div>
+                <p class="student-name">36. Vũ</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lớp 12 Lý - Trường THPT Chuyên Lê Khiết. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function createFloatingElement(emoji, duration, delay, direction = 'left') {
+            const element = document.createElement('div');
+            element.textContent = emoji;
+            
+            if (emoji === '🐰') {
+                element.className = `rabbit-float ${direction === 'right' ? 'right' : ''}`;
+            } else if (emoji === '☁️') {
+                element.className = `cloud-float ${direction === 'right' ? 'right' : ''}`;
+            } else {
+                element.className = `petal ${direction === 'right' ? 'right' : ''}`;
+            }
+            
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = duration + 's';
+            element.style.animationDelay = delay + 's';
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), (duration + delay) * 1000);
+        }
+
+        // Create falling petals (rain effect)
+        function createPetalRain() {
+            const petal = document.createElement('div');
+            petal.textContent = '🌸';
+            petal.className = 'petal-rain';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (5 + Math.random() * 4) + 's';
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 9000);
+        }
+
+        function startFloatingAnimation() {
+            const elements = ['🌸', '🐰', '☁️'];
+            const durations = [8, 12, 15];
+            
+            setInterval(() => {
+                const randomElement = elements[Math.floor(Math.random() * elements.length)];
+                const randomEmojiIndex = elements.indexOf(randomElement);
+                const duration = durations[randomEmojiIndex];
+                const direction = Math.random() > 0.5 ? 'right' : 'left';
+                
+                createFloatingElement(randomElement, duration, 0, direction);
+            }, 2000);
+            
+            // Add petal rain effect every 1.5 seconds
+            setInterval(createPetalRain, 1500);
+        }
+
+        window.addEventListener('load', startFloatingAnimation);
+    </script>
+
+</body>
+</html>

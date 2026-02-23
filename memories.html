@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ niệm lớp học</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+        @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+        @keyframes cloud-float { 0%, 100% { transform: translateX(-5px); opacity: 0.6; } 50% { transform: translateX(5px); opacity: 0.8; } }
+        @keyframes petal-fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(20px) rotate(360deg); opacity: 0; } }
+        @keyframes bounce-rabbit { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.08); } }
+        @keyframes float-left { 0% { transform: translateX(-100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(100vw + 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes float-right { 0% { transform: translateX(100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(-100vw - 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes petal-rain { 0% { top: -10px; opacity: 1; } 100% { top: 100vh; opacity: 0; transform: rotate(720deg); } }
+        @keyframes bounce-in { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes slide-in { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 6px 18px rgba(102,102,128,0.06); } 50% { box-shadow: 0 8px 24px rgba(255,157,178,0.15); } }
+        
+        :root{
+            --pastel-pink: #ffd6e0;
+            --pastel-mint: #e6fff7;
+            --pastel-blue: #e8f6ff;
+            --soft-white: #ffffff;
+            --accent: #ff9db2;
+            --text: #333;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg,var(--pastel-pink) 0%, var(--pastel-blue) 60%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            position: relative;
+            background-image: url('https://images2.thanhnien.vn/528068263637045248/2025/8/27/photo-1756297807352-1756297807926805152594.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.35);
+            text-align: center;
+            padding: 28px 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin: 0;
+            letter-spacing: 1px;
+            animation: float 3s ease-in-out infinite;
+        }
+        header p { font-size: 1.1em; font-weight: 300; margin: 5px 0 0 0; }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        nav a {
+            display: block;
+            color: var(--text);
+            padding: 10px 18px;
+            text-decoration: none;
+            background: rgba(255,255,255,0.75);
+            border-radius: 18px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12), 0 0 12px rgba(255,157,178,0.25);
+        }
+        nav a.active {
+            background: linear-gradient(90deg,var(--pastel-pink),var(--pastel-mint));
+            color: #5a2b36;
+        }
+        section {
+            padding: 20px;
+            margin: 20px;
+            background: linear-gradient(180deg,var(--soft-white),rgba(255,255,255,0.95));
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(102,102,128,0.06);
+            border-left: 4px solid rgba(255,157,178,0.3);
+            transition: all 0.3s ease;
+            animation: slide-in 0.5s ease-out;
+        }
+        section:hover {
+            box-shadow: 0 8px 28px rgba(102,102,128,0.15), 0 0 20px rgba(255,157,178,0.1);
+            transform: translateY(-2px);
+        }
+        section::before {
+            content: "🌸";
+            display: inline-block;
+            margin-right: 12px;
+            font-size: 1.3em;
+            animation: petal-fall 3s ease-in infinite;
+        }
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d35873;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        section h2::before {
+            content: "⭐ ";
+            color: var(--accent);
+            margin-right: 8px;
+        }
+        section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #6b2a33;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        section h3::before {
+            content: "💎 ";
+            margin-right: 8px;
+            animation: bounce-rabbit 2s ease-in-out infinite;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .photo-frame {
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            animation: fade-in 0.6s ease-out;
+        }
+        .photo-frame:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2), 0 0 15px rgba(255,157,178,0.2);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            animation: fade-in 0.8s ease-out;
+        }
+        .video-container iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255,157,178,0.1);
+            transition: box-shadow 0.3s ease;
+        }
+        .video-container:hover iframe {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 25px rgba(255,157,178,0.2);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fade-in 0.3s ease;
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            position: relative;
+            background: linear-gradient(135deg,var(--pastel-pink) 0%,var(--pastel-mint) 100%);
+            padding: 20px;
+            border-radius: 16px;
+            max-width: 90vw;
+            max-height: 90vh;
+            animation: bounce-in 0.4s ease;
+        }
+        .modal-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        .close-btn {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-btn:hover {
+            color: var(--accent);
+        }
+        footer {
+            background: linear-gradient(90deg,var(--pastel-mint),var(--pastel-blue));
+            color: #4a4a4a;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 10px;
+            font-weight: 500;
+            animation: slide-in 0.6s ease-out 0.3s both;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        footer:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12), 0 0 15px rgba(255,157,178,0.15);
+        }
+        footer::before {
+            content: "✦ ";
+            color: var(--accent);
+        }
+        footer::after {
+            content: " ✦";
+            color: var(--accent);
+        }
+        .petal {
+            position: fixed;
+            top: -20px;
+            font-size: 2em;
+            animation: float-left 8s linear;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .petal.right {
+            animation: float-right 8s linear;
+        }
+        .rabbit-float {
+            position: fixed;
+            font-size: 3.5em;
+            animation: float-left 12s linear;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            z-index: 150;
+        }
+        .rabbit-float.right {
+            animation: float-right 12s linear;
+        }
+        .cloud-float {
+            position: fixed;
+            font-size: 2.8em;
+            animation: float-left 15s linear;
+            pointer-events: none;
+            opacity: 0.85;
+            z-index: 100;
+        }
+        .cloud-float.right {
+            animation: float-right 15s linear;
+        }
+        .petal-rain {
+            position: fixed;
+            font-size: 1.5em;
+            animation: petal-rain 8s linear forwards;
+            pointer-events: none;
+            z-index: 50;
+        }
+        @media (max-width: 900px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+            }
+            nav a {
+                width: 100%;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+            .video-container iframe {
+                height: auto;
+                aspect-ratio: 16 / 9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎓 Lớp học 12 Lý</h1>
+        <p>Trường THPT Chuyên Lê Khiết</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="intro.html">Giới thiệu</a>
+        <a href="memories.html" class="active">Kỷ niệm</a>
+        <a href="activities.html">Hoạt động</a>
+        <a href="schedule.html">Thời khóa biểu</a>
+    </nav>
+
+    <section id="memories">
+        <h2>Kỷ niệm lớp học</h2>
+        <p>Album kỷ niệm 3 năm bên nhau</p>
+        
+        <div class="photo-grid">
+            <div class="photo-frame" onclick="openModal(this)">
+                <img src="https://scontent.fdad3-5.fna.fbcdn.net/v/t39.30808-6/605280538_122221803170045845_1815704069740556038_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_ohc=NjUWfivmw6cQ7kNvwGRObTs&_nc_oc=AdniABFlcyrrnPjJ_UQqtKMR3UeXce3YIGBR7APKa4HrYddo0NlMtkrF4hMRdWaDtSE&_nc_zt=23&_nc_ht=scontent.fdad3-5.fna&_nc_gid=rjDqZSNGshTvPoWDRVsB0g&oh=00_AfuUaYQuERUmrE1ZWVmueSeKpDoXIzWvgNrKCBnE1XSeHA&oe=69A1BB3C" alt="Kỷ niệm 1">
+            </div>
+
+            <div class="photo-frame" onclick="openModal(this)">
+                <img src="https://scontent.fhan4-4.fna.fbcdn.net/v/t39.30808-6/506653096_122200745960045845_4728393217645032685_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_ohc=YfXqpju8WjMQ7kNvwHJkvEq&_nc_oc=Adnb7XEek0cZOvIER93qO47EWXSO24benWZw2OlHistz_kdgdPXJd00sXfE7s2h-mEM&_nc_zt=23&_nc_ht=scontent.fhan4-4.fna&_nc_gid=d5pxN81VsDANpw3Sr_T2qQ&oh=00_AfusDc1-RByIhyqDHQJDC2PjX87lLAxveAcPh3AB3zemug&oe=69A1DC8E" alt="Kỷ niệm 2">
+            </div>
+
+            <div class="photo-frame" onclick="openModal(this)">
+                <img src="https://scontent.fdad3-4.fna.fbcdn.net/v/t39.30808-6/481914974_122187655364045845_7727677036708639278_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=7b2446&_nc_ohc=OjxjCs5z-gcQ7kNvwGjrA7S&_nc_oc=Adn67SHdEvZVD9FtZHgE1G8fKvVIZaca-1Zgi1u0eKMI8dSkDpO4Fwcq4JlfwlOdQIo&_nc_zt=23&_nc_ht=scontent.fdad3-4.fna&_nc_gid=xor1P_M74hE_Ukx460I1Ag&oh=00_Afv16ByR2JWOa0xLaNT5qYs2diT0Ef16lMpukvneaRo91Q&oe=69A1D05D" alt="Kỷ niệm 3">
+            </div>
+
+            <div class="photo-frame" onclick="openModal(this)">
+                <img src="https://scontent.fdad3-1.fna.fbcdn.net/v/t39.30808-6/542752044_122210101466045845_468403666586078986_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_ohc=M7FCg2hs8fIQ7kNvwHJ0A8D&_nc_oc=AdkRFaAiMbYPQHgOvcprCmMNgZ8ISfiMWGpUDI51khNK-91o-NqQhW4_afKYE8XTTXE&_nc_zt=23&_nc_ht=scontent.fdad3-1.fna&_nc_gid=xGmS_Xa5yI-w8ZgtDeIaDw&oh=00_Afu242No_Ay64k6nOco3UzwcSEaetxRjh-WPeZfsojMhiA&oe=69A1E719" alt="Kỷ niệm 4">
+            </div>
+
+            <div class="photo-frame" onclick="openModal(this)">
+                <img src="https://scontent.fdad3-5.fna.fbcdn.net/v/t39.30808-6/605546901_122221802630045845_7618770589486514797_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=XS3KxHR8wB8Q7kNvwGvztP2&_nc_oc=Adk7quKZUQLkGYO02geMpQp2Q2xaxqEOTpNtJ8VUpVb-iFcz2eKY4Fi7wIpfKpJlemw&_nc_zt=23&_nc_ht=scontent.fdad3-5.fna&_nc_gid=Q2AwTKJCsLoPrx3pK8ti0A&oh=00_AfvIVN1-9jPRZHUQVJNyICrL_FTUnugz7ihksCs-xlyfaQ&oe=69A1E038" alt="Kỷ niệm 5">
+            </div>
+
+            <div class="photo-frame" onclick="openModal(this)">
+                <img src="https://scontent.fhan3-3.fna.fbcdn.net/v/t39.30808-6/533076764_122207987066045845_4136442322774225669_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=qwLbnlyVDc0Q7kNvwH0s7aJ&_nc_oc=AdmSRJtmpBd7Vf8nBDD83oEVq2aEuabADUJty0aoixAATKyiHbngoYTnFWDeHi5nhvs&_nc_zt=23&_nc_ht=scontent.fhan3-3.fna&_nc_gid=EzZhD7SUOFa04i9KetLJuQ&oh=00_Aft9okki4o5Ey7-I--w3_zsn-62yroLwGf9-aNUqMB0wRA&oe=69A1C986" alt="Kỷ niệm 6">
+            </div>
+        </div>
+    </section>
+
+    <section id="video-memories">
+        <h2>Video kỷ niệm</h2>
+        <p>Những khoảnh khắc đáng nhớ ghi lại</p>
+        
+        <div class="video-container">
+            <iframe 
+                src="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/1174781774775659&show_text=false&width=560"
+                width="560"
+                height="315"
+                scrolling="no"
+                frameborder="0"
+                allowfullscreen="true">
+
+            </iframe>
+        </div>
+    </section>
+
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <img class="modal-img" id="modalImg">
+        </div>
+    </div>
+
+    <footer>
+        Lớp học 12 Lý - 3 năm tươi đẹp cùng nhau
+    </footer>
+
+    <script>
+        function openModal(element) {
+            const img = element.querySelector('img') || element;
+            const modal = document.getElementById('photoModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = img.src;
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('show');
+        }
+
+        document.getElementById('photoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Floating decorative elements animation
+        function createFloatingElement(emoji, duration, delay, direction = 'left') {
+            const element = document.createElement('div');
+            element.textContent = emoji;
+            
+            if (emoji === '🐰') {
+                element.className = `rabbit-float ${direction === 'right' ? 'right' : ''}`;
+            } else if (emoji === '☁️') {
+                element.className = `cloud-float ${direction === 'right' ? 'right' : ''}`;
+            } else {
+                element.className = `petal ${direction === 'right' ? 'right' : ''}`;
+            }
+            
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = duration + 's';
+            element.style.animationDelay = delay + 's';
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), (duration + delay) * 1000);
+        }
+
+        // Create falling petals effect
+        function createPetalRain() {
+            const petal = document.createElement('div');
+            petal.textContent = '🌸';
+            petal.className = 'petal-rain';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (5 + Math.random() * 4) + 's';
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 9000);
+        }
+
+        // Start floating animation
+        function startFloatingAnimation() {
+            const elements = ['🌸', '🐰', '☁️'];
+            const durations = [8, 12, 15];
+            
+            setInterval(() => {
+                const randomElement = elements[Math.floor(Math.random() * elements.length)];
+                const randomEmojiIndex = elements.indexOf(randomElement);
+                const duration = durations[randomEmojiIndex];
+                const direction = Math.random() > 0.5 ? 'right' : 'left';
+                
+                createFloatingElement(randomElement, duration, 0, direction);
+            }, 2000);
+            
+            // Add petal rain effect
+            setInterval(createPetalRain, 1500);
+        }
+
+        window.addEventListener('load', startFloatingAnimation);
+    </script>
+</body>
+</html>

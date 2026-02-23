@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời khóa biểu Lớp 12 Lý</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+        @keyframes cloud-float { 0%, 100% { transform: translateX(-5px); opacity: 0.6; } 50% { transform: translateX(5px); opacity: 0.8; } }
+        @keyframes petal-fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(20px) rotate(360deg); opacity: 0; } }
+        @keyframes bounce-rabbit { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.08); } }
+        @keyframes float-left { 0% { transform: translateX(-100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(100vw + 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes float-right { 0% { transform: translateX(100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(-100vw - 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes petal-rain { 0% { top: -10px; opacity: 1; } 100% { top: 100vh; opacity: 0; transform: rotate(720deg); } }
+        @keyframes slide-in { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 6px 18px rgba(102,102,128,0.06); } 50% { box-shadow: 0 8px 24px rgba(255,157,178,0.12); } }
+        @keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 5px rgba(255,157,178,0), inset 0 0 10px rgba(255,214,224,0); } 50% { box-shadow: 0 0 15px rgba(255,157,178,0.3), inset 0 0 20px rgba(255,214,224,0.15); } }
+        @keyframes text-glow { 0%, 100% { text-shadow: 0 0 10px rgba(255,157,178,0); } 50% { text-shadow: 0 0 20px rgba(255,157,178,0.4), 0 0 30px rgba(255,214,224,0.2); } }
+        @keyframes row-appear { 0% { opacity: 0; transform: translateX(-20px); } 100% { opacity: 1; transform: translateX(0); } }
+        
+        :root{
+            --pastel-pink: #ffd6e0;
+            --pastel-mint: #e6fff7;
+            --pastel-blue: #e8f6ff;
+            --soft-white: #ffffff;
+            --accent: #ff9db2;
+            --text: #333;
+        }
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(180deg,var(--pastel-pink) 0%, var(--pastel-blue) 60%);color:var(--text);margin:0;padding:0}
+        header{position:relative;background-image:url('https://images2.thanhnien.vn/528068263637045248/2025/8/27/photo-1756297807352-1756297807926805152594.jpeg');background-size:cover;background-position:center;color:white;text-shadow:2px 2px 4px rgba(0,0,0,0.35);text-align:center;padding:28px 20px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+        header h1{font-family:'Playfair Display',serif;font-size:2.8em;margin:0;letter-spacing:1px;animation:float 3s ease-in-out infinite}
+        header p{font-size:1.1em;font-weight:300}
+        nav{display:flex;justify-content:center;gap:10px;margin-top:12px}
+        nav a{display:block;color:var(--text);padding:10px 18px;text-decoration:none;background:rgba(255,255,255,0.75);border-radius:18px;transition:all 0.25s ease}
+        nav a:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.12), 0 0 12px rgba(255,157,178,0.25);background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(230,255,247,0.8))}
+        nav a.active{background:linear-gradient(90deg,var(--pastel-pink),var(--pastel-mint));color:#5a2b36}
+        section{padding:20px;margin:20px;background:linear-gradient(180deg,var(--soft-white),rgba(255,255,255,0.95));border-radius:12px;box-shadow:0 6px 18px rgba(102,102,128,0.06);transition:all 0.3s ease;animation:slide-in 0.5s ease-out}
+        section:hover{box-shadow:0 8px 28px rgba(102,102,128,0.15), 0 0 20px rgba(255,157,178,0.1);transform:translateY(-2px)}
+        section h2{font-family:'Playfair Display',serif;font-size:1.8em;background:linear-gradient(90deg,#d35873,#ff9db2,#d35873);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;padding-bottom:15px;animation:text-glow 3s ease-in-out infinite;font-weight:800;letter-spacing:1px}
+        section h2::before{content:"🐰 ◆ ";animation:bounce-rabbit 2s ease-in-out infinite;margin-right:4px;color:var(--accent)}
+        section h3{font-family:'Poppins',sans-serif;font-weight:600;color:#6b2a33;animation:slide-in 0.7s ease-out;animation-delay:0.6s}
+        section ul{animation:slide-in 0.8s ease-out;animation-delay:0.7s;list-style:none;padding:0}
+        section li{padding:12px 20px;margin:8px 0;background:linear-gradient(135deg,rgba(255,214,224,0.6),rgba(230,255,247,0.6));border-left:4px solid var(--accent);border-radius:8px;transition:all 0.3s ease;position:relative}
+        section li:hover{background:linear-gradient(135deg,rgba(255,214,224,0.9),rgba(230,255,247,0.9));transform:translateX(8px);box-shadow:0 4px 12px rgba(255,157,178,0.2)}
+        table{width:100%;border-collapse:collapse;margin-top:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:all 0.3s ease}
+        th,td{border:1px solid rgba(0,0,0,0.06);padding:12px;text-align:center;font-size:14px;transition:all 0.25s ease;position:relative}
+        td::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);pointer-events:none;border-radius:4px}
+        th{background:linear-gradient(90deg,var(--pastel-mint),var(--pastel-pink));color:#5a2b36;font-weight:700;font-family:'Poppins',sans-serif;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+        th::before{content:"☁️ ";opacity:0.7;margin-right:4px}
+        th::after{content:" 🌸";opacity:0.7;margin-left:4px}
+        tbody tr{animation:row-appear 0.6s ease-out forwards}
+        tbody tr:nth-child(1){animation-delay:0.1s}
+        tbody tr:nth-child(2){animation-delay:0.2s}
+        tbody tr:nth-child(3){animation-delay:0.3s}
+        tbody tr:nth-child(4){animation-delay:0.4s}
+        tbody tr:nth-child(5){animation-delay:0.5s}
+        tr:nth-child(even){background:rgba(0,0,0,0.02)}
+        tr:hover{background:linear-gradient(135deg, rgba(255,157,178,0.15), rgba(230,255,247,0.15));box-shadow:inset 0 2px 8px rgba(255,157,178,0.2), 0 0 12px rgba(255,157,178,0.1);transform:scale(1.01)}
+        .tiet{font-weight:700;background:linear-gradient(90deg,rgba(255,157,178,0.12),rgba(230,255,247,0.12))}
+        footer{background:linear-gradient(90deg,var(--pastel-mint),var(--pastel-blue));color:#4a4a4a;text-align:center;padding:15px;margin-top:30px;border-radius:10px;font-weight:500}
+        footer::before{content:"✦ ";color:var(--accent)}
+        footer::after{content:" ✦";color:var(--accent)}
+        .table-container{overflow-x:auto}
+        @media (max-width:600px){nav{flex-direction:column}nav a{width:100%}table{font-size:12px}th,td{padding:8px}}
+        .petal{position:fixed;top:-20px;font-size:2em;animation:float-left 8s linear;pointer-events:none;z-index:100}
+        .petal.right{animation:float-right 8s linear}
+        .rabbit-float{position:fixed;font-size:3.5em;animation:float-left 12s linear;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.3));z-index:150}
+        .rabbit-float.right{animation:float-right 12s linear}
+        .cloud-float{position:fixed;font-size:2.8em;animation:float-left 15s linear;pointer-events:none;opacity:0.85;z-index:100}
+        .cloud-float.right{animation:float-right 15s linear}
+        .petal-rain{position:fixed;font-size:1.5em;animation:petal-rain 8s linear forwards;pointer-events:none;z-index:50}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Lớp học 12 Lý</h1>
+        <p>Trường THPT Chuyên Lê Khiết</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="intro.html">Giới thiệu</a>
+        <a href="memories.html">Kỷ niệm</a>
+        <a href="activities.html">Hoạt động</a>
+        <a href="schedule.html" class="active">Thời khóa biểu</a>
+    </nav>
+
+    <section id="schedule">
+        <h2>📅 Thời khóa biểu học tập hàng tuần</h2>
+        <p><strong>Lịch học chi tiết của lớp 12 Lý</strong></p>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiết</th>
+                        <th>Thứ 2</th>
+                        <th>Thứ 3</th>
+                        <th>Thứ 4</th>
+                        <th>Thứ 5</th>
+                        <th>Thứ 6</th>
+                        <th>Thứ 7</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tiet">1</td>
+                        <td>🇻🇳 Chào cờ</td>
+                        <td>🧬 Sinh học</td>
+                        <td>⚛️ Vật Lý</td>
+                        <td>🇬🇧 Tiếng Anh</td>
+                        <td>📐 Toán học</td>
+                        <td>🧪 Hóa học</td>
+                    </tr>
+                    <tr>
+                        <td class="tiet">2</td>
+                        <td>📚 TNHN</td>
+                        <td>🧬 Sinh học</td>
+                        <td>⚛️ Vật Lý</td>
+                        <td>🇬🇧 Tiếng Anh</td>
+                        <td>📐 Toán học</td>
+                        <td>🧪 Hóa học</td>
+                    </tr>
+                    <tr>
+                        <td class="tiet">3</td>
+                        <td>💻 Tin học</td>
+                        <td>📚 TNHN</td>
+                        <td>🇬🇧 Tiếng Anh</td>
+                        <td>🧪 Hóa học</td>
+                        <td>⚽ GDTC</td>
+                        <td>📐 Toán học</td>
+                    </tr>
+                    <tr>
+                        <td class="tiet">4</td>
+                        <td>📖 Văn học</td>
+                        <td>📖 Văn học</td>
+                        <td>🇬🇧 Tiếng Anh</td>
+                        <td>⚛️ Vật Lý</td>
+                        <td>⚽ GDTC</td>
+                        <td>📐 Toán học</td>
+                    </tr>
+                    <tr>
+                        <td class="tiet">5</td>
+                        <td>📖 Văn học</td>
+                        <td>📖 Văn học</td>
+                        <td>🎨 GDDP</td>
+                        <td>⚛️ Vật Lý</td>
+                        <td>📚 Sử học</td>
+                        <td>💬 Sinh Hoạt Lớp</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Chú thích:</h3>
+        <ul>
+            <li><strong>TNHN:</strong> Trải nghiệm hướng nghiệp</li>
+            <li><strong>GDTC:</strong> Giáo dục thể chất</li>
+            <li><strong>GDDP:</strong> Giáo dục địa phương</li>
+            <li><strong>SHL:</strong> Sinh hoạt lớp</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lớp 12 Lý - Trường THPT Chuyên Lê Khiết. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function createFloatingElement(emoji, duration, delay, direction = 'left') {
+            const element = document.createElement('div');
+            element.textContent = emoji;
+            
+            if (emoji === '🐰') {
+                element.className = `rabbit-float ${direction === 'right' ? 'right' : ''}`;
+            } else if (emoji === '☁️') {
+                element.className = `cloud-float ${direction === 'right' ? 'right' : ''}`;
+            } else {
+                element.className = `petal ${direction === 'right' ? 'right' : ''}`;
+            }
+            
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = duration + 's';
+            element.style.animationDelay = delay + 's';
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), (duration + delay) * 1000);
+        }
+
+        // Create falling petals (rain effect)
+        function createPetalRain() {
+            const petal = document.createElement('div');
+            petal.textContent = '🌸';
+            petal.className = 'petal-rain';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (5 + Math.random() * 4) + 's';
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 9000);
+        }
+
+        function startFloatingAnimation() {
+            const elements = ['🌸', '🐰', '☁️'];
+            const durations = [8, 12, 15];
+            
+            setInterval(() => {
+                const randomElement = elements[Math.floor(Math.random() * elements.length)];
+                const randomEmojiIndex = elements.indexOf(randomElement);
+                const duration = durations[randomEmojiIndex];
+                const direction = Math.random() > 0.5 ? 'right' : 'left';
+                
+                createFloatingElement(randomElement, duration, 0, direction);
+            }, 2000);
+            
+            // Add petal rain effect every 1.5 seconds
+            setInterval(createPetalRain, 1500);
+        }
+
+        window.addEventListener('load', startFloatingAnimation);
+    </script>
+
+</body>
+</html>

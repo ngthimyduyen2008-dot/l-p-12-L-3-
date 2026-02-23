@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lớp học 12 Lý - Trường THPT Chuyên Lê Khiết</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 6px 18px rgba(102,102,128,0.08); } 50% { opacity: 0.7; box-shadow: 0 12px 30px rgba(255,157,178,0.25); } }
+        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin-circle { 0% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } 100% { transform: rotate(-8deg); } }
+        @keyframes bounce-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes text-shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+        @keyframes glow-pulse { 0%, 100% { text-shadow: 0 0 10px rgba(255,157,178,0.2); } 50% { text-shadow: 0 0 30px rgba(255,157,178,0.6); } }
+        @keyframes scale-pop { 0% { transform: scale(0.9); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes cloud-float { 0%, 100% { transform: translateX(-5px); opacity: 0.6; } 50% { transform: translateX(5px); opacity: 0.8; } }
+        @keyframes petal-fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(20px) rotate(360deg); opacity: 0; } }
+        @keyframes bounce-rabbit { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.08); } }
+        @keyframes float-left { 0% { transform: translateX(-100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(100vw + 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes float-right { 0% { transform: translateX(100px) translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(calc(-100vw - 100px)) translateY(-30px); opacity: 0; } }
+        @keyframes petal-rain { 0% { top: -10px; opacity: 1; } 100% { top: 100vh; opacity: 0; transform: rotate(720deg); } }
+        @keyframes slide-in { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 6px 18px rgba(102,102,128,0.08); } 50% { box-shadow: 0 8px 24px rgba(255,157,178,0.15); } }
+        @keyframes shimmer { 0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; } }
+        @keyframes twinkle { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+        
+        :root{
+            --pastel-pink: #ffd6e0;
+            --pastel-mint: #e6fff7;
+            --pastel-blue: #e8f6ff;
+            --soft-white: #ffffff;
+            --accent: #ff9db2;
+            --text: #333;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg,var(--pastel-pink) 0%, var(--pastel-blue) 60%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            background-attachment: fixed;
+        }
+       header {
+    position: relative;
+    background-image: url('https://images2.thanhnien.vn/528068263637045248/2025/8/27/photo-1756297807352-1756297807926805152594.jpeg');
+    background-size: cover;  /* Thay đổi từ contain sang cover để kéo ảnh lấp đầy vùng, giảm khoảng trống */
+    background-position: center;  /* Giữ trung tâm để tránh cắt phần chủ thể */
+    background-repeat: no-repeat;
+    background-color: transparent;  /* Thay đổi từ #000 sang transparent để tránh màu đen nếu vẫn có khoảng trống nhỏ */
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    min-height: 220px;                 
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2em;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: 2px;
+            animation: bounce-bounce 3s ease-in-out infinite;
+            color: #ffffff;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5), 0 0 30px rgba(0,0,0,0.4);
+            line-height: 1.2;
+            position: relative;
+            z-index: 2;
+        }
+        header::before {
+            content: "✨ 🌸 🐰 🌸 ✨";
+            display: block;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            letter-spacing: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+        header p {
+            font-size: 1.4em;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin: 15px 0 0 0;
+            animation: slide-in 0.8s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, var(--pastel-pink), transparent 40%), radial-gradient(circle at 70% 70%, var(--pastel-mint), transparent 45%);
+            opacity: 0.6;
+            border-radius: 50%;
+            filter: blur(8px);
+            pointer-events: none;
+            animation: spin-circle 8s ease-in-out infinite;
+        }
+        nav {
+            background: transparent;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        nav a {
+            display: block;
+            color: var(--text);
+            text-align: center;
+            padding: 10px 18px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            background: rgba(255,255,255,0.7);
+            border-radius: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        nav a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12), 0 0 12px rgba(255,157,178,0.25);
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(230,255,247,0.8));
+        }
+        nav a.active {
+            background: linear-gradient(90deg,var(--pastel-pink), var(--pastel-mint));
+            color: #5a2b36;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        section {
+            padding: 40px;
+            margin: 30px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,214,224,0.1) 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(102,102,128,0.1), inset 0 0 60px rgba(255,255,255,0.5);
+            min-height: 500px;
+            border: 2px solid rgba(255,157,178,0.2);
+            border-left: 6px solid var(--accent);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slide-in 0.7s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        section::after {
+            content: "🌸 🌺 🌷 🌹";
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 2em;
+            opacity: 0.15;
+            pointer-events: none;
+            letter-spacing: 10px;
+        }
+        section:hover {
+            box-shadow: 0 15px 50px rgba(255,157,178,0.25), 0 0 40px rgba(255,157,178,0.15), inset 0 0 80px rgba(255,255,255,0.6);
+            transform: translateY(-5px);
+            border-left-color: var(--accent);
+        }
+        section::before {
+            content: "🎀";
+            display: inline-block;
+            margin-right: 12px;
+            font-size: 1.4em;
+            animation: bounce-circle 2s ease-in-out infinite;
+        }
+        .welcome {
+            font-size: 3.2em;
+            background: linear-gradient(90deg, #d35873, #ff9db2, #d35873, #ff9db2);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            text-shadow: none;
+            animation: text-shimmer 4s linear infinite, glow-pulse 3s ease-in-out infinite;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .welcome::before {
+            content: "💎 ";
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        .welcome::after {
+            content: " 💎";
+            animation: twinkle 2s ease-in-out infinite 0.5s;
+        }
+        .small-text {
+            font-size: 1.1em;
+            color: #666;
+            font-style: italic;
+            margin: 15px 0;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, rgba(255,157,178,0.1), rgba(230,255,247,0.1));
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+        }
+        .intro {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #444;
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,214,224,0.15), rgba(230,255,247,0.15));
+            border-radius: 12px;
+            border: 2px solid rgba(255,157,178,0.2);
+            transition: all 0.3s ease;
+        }
+        .intro:hover {
+            background: linear-gradient(135deg, rgba(255,214,224,0.25), rgba(230,255,247,0.25));
+            box-shadow: 0 4px 12px rgba(255,157,178,0.15);
+        }
+        .intro strong {
+            color: #d35873;
+            font-weight: 700;
+        }
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: linear-gradient(135deg, rgba(255,214,224,0.25), rgba(230,255,247,0.25));
+            border: 2px solid rgba(255,157,178,0.3);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: slide-in 0.7s ease-out 0.2s backwards;
+        }
+        .info-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: slide-in 0.8s ease-out 0.3s forwards;
+        }
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(255,157,178,0.25);
+            background: linear-gradient(135deg, rgba(255,214,224,0.4), rgba(230,255,247,0.4));
+            border-color: var(--accent);
+        }
+        .info-card h3 {
+            color: #d35873;
+            font-size: 1.4em;
+            margin: 0 0 15px 0;
+            font-weight: 700;
+            animation: bounce-bounce 2s ease-in-out infinite;
+        }
+        .info-card p {
+            color: #555;
+            line-height: 1.8;
+            margin: 10px 0;
+            font-size: 1em;
+        }
+        .info-card strong {
+            color: #d35873;
+            font-weight: 700;
+        }
+        footer {
+            background: linear-gradient(90deg, var(--pastel-mint), var(--pastel-blue));
+            color: #4a4a4a;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            font-weight: 500;
+            box-shadow: 0 -5px 20px rgba(102,102,128,0.08);
+            font-size: 1.05em;
+        }
+        footer::before {
+            content: "✨ ";
+            color: var(--accent);
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        footer::after {
+            content: " ✨";
+            color: var(--accent);
+            animation: twinkle 2s ease-in-out infinite 0.5s;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5em; }
+            header p { font-size: 1.1em; }
+            nav {
+                flex-direction: column;
+            }
+            nav a {
+                width: 100%;
+            }
+            section {
+                padding: 20px;
+                margin: 15px;
+                min-height: auto;
+            }
+            .welcome { font-size: 2.2em; }
+            .intro-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        .petal{position:fixed;top:-20px;font-size:2em;animation:float-left 8s linear;pointer-events:none;z-index:100}
+        .petal.right{animation:float-right 8s linear}
+        .rabbit-float{position:fixed;font-size:3.5em;animation:float-left 12s linear;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.3));z-index:150}
+        .rabbit-float.right{animation:float-right 12s linear}
+        .cloud-float{position:fixed;font-size:2.8em;animation:float-left 15s linear;pointer-events:none;opacity:0.85;z-index:100}
+        .cloud-float.right{animation:float-right 15s linear}
+        .petal-rain{position:fixed;font-size:1.5em;animation:petal-rain 8s linear forwards;pointer-events:none;z-index:50}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Lớp học 12 Lý</h1>
+        <p>Trường THPT Chuyên Lê Khiết</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Trang chủ</a>
+        <a href="intro.html">Giới thiệu
+        <a href="memories.html">Kỷ niệm</a>
+        <a href="activities.html">Hoạt động</a>
+        <a href="schedule.html">Thời khóa biểu</a>
+    </nav>
+
+    <section id="home">
+        <h2>🏆 Trang chủ - Lớp 12 Lý</h2>
+        <p class="welcome">Chào mừng đến lớp 12 Lý!</p>
+        <p class="small-text">✨ Nơi lưu giữ những kỷ niệm đáng nhớ ✨</p>
+        
+        <div class="intro-cards">
+            <div class="info-card">
+                <h3>📊 Thông tin lớp</h3>
+                <p><strong>Sĩ số lớp:</strong> 36 bạn</p>
+                <p><strong>Giáo viên chủ nhiệm:</strong> Cô Trần Dương Nữ Thùy Dương</p>
+                <p><strong>Giáo viên dạy chuyên môn:</strong> Thầy Lê Minh Khôi</p>
+                <p><strong>Thành viên:</strong> Nguyễn Thị Mỹ Duyên, Nguyễn Quỳnh Như, Nguyễn Hồng Tuệ Mẫn</p>
+            </div>
+            <div class="info-card">
+                <h3>💖 Tinh thần lớp</h3>
+                <p>Dọc hành trình 3 năm học, lớp chúng ta đã tạo nên nhiều kỷ niệm đáng nhớ và hay ho. Tuy có lúc cãi nhau, nhưng chúng ta vẫn luôn là một gia đình thân thiết!</p>
+            </div>
+        </div>
+        
+        <p class="intro" style="margin-top: 30px;">
+            <strong>🎯 Hành trình của chúng ta:</strong><br><br>
+            Suốt 3 năm học tập tại trường THPT Chuyên Lê Khiết, lớp 12 Lý không chỉ là nơi học tập mà còn là gia đình với những người bạn tuyệt vời. 
+            Từ những buổi học chăm chỉ, các hoạt động lớp sôi nổi, đến những kỷ niệm cùng nhau - tất cả đều tạo nên một bức tranh sinh động về tuổi trẻ rực rỡ! 🌈
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lớp 12 Lý - Trường THPT Chuyên Lê Khiết. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function createFloatingElement(emoji, duration, delay, direction = 'left') {
+            const element = document.createElement('div');
+            element.textContent = emoji;
+            
+            if (emoji === '🐰') {
+                element.className = `rabbit-float ${direction === 'right' ? 'right' : ''}`;
+            } else if (emoji === '☁️') {
+                element.className = `cloud-float ${direction === 'right' ? 'right' : ''}`;
+            } else {
+                element.className = `petal ${direction === 'right' ? 'right' : ''}`;
+            }
+            
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = duration + 's';
+            element.style.animationDelay = delay + 's';
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), (duration + delay) * 1000);
+        }
+
+        // Create falling petals (rain effect)
+        function createPetalRain() {
+            const petal = document.createElement('div');
+            petal.textContent = '🌸';
+            petal.className = 'petal-rain';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (5 + Math.random() * 4) + 's';
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 9000);
+        }
+
+        function startFloatingAnimation() {
+            const elements = ['🌸', '🐰', '☁️'];
+            const durations = [8, 12, 15];
+            
+            setInterval(() => {
+                const randomElement = elements[Math.floor(Math.random() * elements.length)];
+                const randomEmojiIndex = elements.indexOf(randomElement);
+                const duration = durations[randomEmojiIndex];
+                const direction = Math.random() > 0.5 ? 'right' : 'left';
+                
+                createFloatingElement(randomElement, duration, 0, direction);
+            }, 2000);
+            
+            // Add petal rain effect every 1.5 seconds
+            setInterval(createPetalRain, 1500);
+        }
+
+        window.addEventListener('load', startFloatingAnimation);
+    </script>
+
+</body>
+</html>
